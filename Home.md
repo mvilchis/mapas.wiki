@@ -1,3 +1,10 @@
 How to start: <br>
-docker build -t lamp . <br> 
-docker run -t --cap-add SYS_PTRACE -p 8080:8080 -p 6060:80  lamp
+cd ../tomcat/
+## Init tomcat 
+docker build -t tomcat-mapas <br>
+docker run  -t  --name tomcat-mapas -v /srv/www/mapas --cap-add SYS_PTRACE  -d tomcat-mapas <br>
+cd ../apache/ 
+
+## Init apache 
+docker build -t apache-mapas <br>
+docker run --link tomcat-mapas:tomcat --volumes-from tomcat-mapas  -p 6060:80 -d  apache-mapas
