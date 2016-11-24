@@ -1,7 +1,7 @@
 How to start: <br>
 ## Init postgres (db.out.zip is not here github)
 cd postgres<br>
-docker build -t postgres-mapas <br>
+docker build -t postgres-mapas . <br>
 run --name postgres-mapas -d  postgres-mapas <br>
 
 ## Init tomcat 
