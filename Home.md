@@ -1,9 +1,13 @@
 How to start: <br>
+## Init postgres (db.out.zip is not here github)
+cd postgres
+docker build -t postgres-mapas
+run --name postgres-mapas -d  postgres-mapas <br>
 
 ## Init tomcat 
 cd ../tomcat/ <br>
 docker build -t tomcat-mapas <br>
-docker run  -t  --name tomcat-mapas -v /srv/www/mapas --cap-add SYS_PTRACE  -d tomcat-mapas <br>
+docker run  -t --link postgres-mapas:postgres  --name tomcat-mapas -v /srv/www/mapas --cap-add SYS_PTRACE  -d tomcat-mapas <br>
 
 
 ## Init apache 
