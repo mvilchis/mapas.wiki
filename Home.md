@@ -1,5 +1,5 @@
 How to start: <br>
-## Init postgres (db.out.zip is not here github)
+## Init postgres (db.out.zip is not here)
 cd postgres<br>
 docker build -t postgres-mapas . <br>
 docker run --name postgres-mapas -d  postgres-mapas <br>
