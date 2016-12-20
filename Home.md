@@ -13,4 +13,4 @@ docker run  -t --link postgres-mapas:postgres  --name tomcat-mapas -v /srv/www/m
 ## Init apache 
 cd ../apache/ <br>
 docker build -t apache-mapas . <br>
-docker run --link tomcat-mapas:tomcat --link postgres-mapa:postgres --volumes-from tomcat-mapas  -p 6060:80 -d  apache-mapas
+docker run --link tomcat-mapas:tomcat --link postgres-mapas:postgres --volumes-from tomcat-mapas  -p 6060:80 -d  apache-mapas
